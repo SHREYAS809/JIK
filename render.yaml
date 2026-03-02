@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: jobs-in-kolar-portal
+    env: php
+    plan: free
+    buildCommand: composer install --no-dev --optimize-autoloader
+    startCommand: vendor/bin/heroku-php-apache2 public/
+    envVars:
+      - key: CI_ENVIRONMENT
+        value: production
+      - key: app.baseURL
+        fromContext: git
+      - key: database.default.hostname
+        fromDatabase:
+          name: jik-db
+          property: host
+      - key: database.default.database
+        fromDatabase:
+          name: jik-db
+          property: database
+      - key: database.default.username
+        fromDatabase:
+          name: jik-db
+          property: user
+      - key: database.default.password
+        fromDatabase:
+          name: jik-db
+          property: password
+      - key: database.default.DBDriver
+        value: MySQLi
+
+databases:
+  - name: jik-db
+    type: mysql
+    plan: free
