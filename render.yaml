@@ -26,10 +26,17 @@ services:
         fromDatabase:
           name: jik-db
           property: password
+      - key: database.default.port
+        fromDatabase:
+          name: jik-db
+          property: port
       - key: database.default.DBDriver
-        value: MySQLi
+        value: Postgre
+      - key: database.default.schema
+        value: public
 
 databases:
   - name: jik-db
-    type: mysql
+    type: postgres
     plan: free
+    region: oregon 
