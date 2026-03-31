@@ -6,39 +6,106 @@
         <?= view('admin/sidebar') ?>
     </div>
     <div class="col-md-9">
-        <h4 class="fw-bold mb-4">System Analytics</h4>
-        
-        <div class="row g-4 mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold m-0"><i class="bi bi-graph-up text-danger me-2"></i> Platform Analytics</h4>
+            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">Live</span>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="row g-4 mb-4">
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 20px; background: linear-gradient(135deg, #1e1e2d, #2c2c44); color: white;">
-                    <h6 class="small fw-bold opacity-75 mb-3">User Growth</h6>
-                    <h2 class="fw-bold mb-1">+24%</h2>
-                    <p class="small mb-0 text-success fw-bold"><i class="bi bi-arrow-up"></i> Trending Up</p>
+                <div class="card border-0 shadow-sm p-4 rounded-4 text-center">
+                    <i class="bi bi-people-fill text-danger fs-1 mb-2"></i>
+                    <h2 class="fw-bold mb-0"><?= $total_seekers ?></h2>
+                    <p class="text-muted small mb-0">Total Job Seekers</p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 20px; background: linear-gradient(135deg, #2c2c44, #1e1e2d); color: white;">
-                    <h6 class="small fw-bold opacity-75 mb-3">Job Liquidity</h6>
-                    <h2 class="fw-bold mb-1">82%</h2>
-                    <p class="small mb-0 text-info fw-bold">Active filled rate</p>
+                <div class="card border-0 shadow-sm p-4 rounded-4 text-center">
+                    <i class="bi bi-building text-warning fs-1 mb-2"></i>
+                    <h2 class="fw-bold mb-0"><?= $total_employers ?></h2>
+                    <p class="text-muted small mb-0">Total Employers</p>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card border-0 shadow-sm p-4 text-center" style="border-radius: 20px; background: linear-gradient(135deg, #1e1e2d, #2c2c44); color: white;">
-                    <h6 class="small fw-bold opacity-75 mb-3">Platform Health</h6>
-                    <h2 class="fw-bold mb-1">99.9%</h2>
-                    <p class="small mb-0 text-primary fw-bold">Uptime verified</p>
+                <div class="card border-0 shadow-sm p-4 rounded-4 text-center">
+                    <i class="bi bi-briefcase-fill text-success fs-1 mb-2"></i>
+                    <h2 class="fw-bold mb-0"><?= $total_jobs ?></h2>
+                    <p class="text-muted small mb-0">Total Jobs Posted</p>
                 </div>
             </div>
         </div>
 
-        <div class="card border-0 shadow-sm p-5 text-center" style="border-radius: 20px;">
-            <div class="mb-4">
-                <i class="bi bi-pie-chart text-danger" style="font-size: 4rem;"></i>
+        <!-- Platform Metrics -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm p-4 rounded-4 h-100">
+                    <h6 class="fw-bold mb-4">Platform Metrics</h6>
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <span class="text-muted">Total Applications</span>
+                        <span class="fw-bold fs-5 text-danger"><?= $total_apps ?></span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <span class="text-muted">Avg. Applications per Job</span>
+                        <span class="fw-bold fs-5"><?= $avg_apps ?></span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <span class="text-muted">Seeker to Employer Ratio</span>
+                        <span
+                            class="fw-bold fs-5"><?= $total_employers > 0 ? round($total_seekers / $total_employers, 1) : 'N/A' ?>:1</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-3">
+                        <span class="text-muted">Platform Uptime</span>
+                        <span class="fw-bold text-success">99.9%</span>
+                    </div>
+                </div>
             </div>
-            <h5 class="fw-bold">Global Data Engine is warming up!</h5>
-            <p class="text-muted">Detailed cross-modular reports on recruitment speed and regional demand in Kolar will appear here soon.</p>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm p-4 rounded-4 h-100">
+                    <h6 class="fw-bold mb-4">Top Hiring Employers</h6>
+                    <?php if (!empty($top_employers)): ?>
+                        <?php foreach ($top_employers as $i => $emp): ?>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-danger bg-opacity-10 text-danger rounded-circle"
+                                        style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;"><?= $i + 1 ?></span>
+                                    <span class="fw-bold small"><?= esc($emp['company_name']) ?></span>
+                                </div>
+                                <span class="badge bg-light text-dark"><?= $emp['job_count'] ?> jobs</span>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <p class="text-muted text-center small mt-4">No employer data yet.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- User vs Jobs chart -->
+        <div class="card border-0 shadow-sm p-4 rounded-4">
+            <h6 class="fw-bold mb-4">Platform Overview Chart</h6>
+            <canvas id="platformChart" height="100"></canvas>
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('platformChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Seekers', 'Employers', 'Jobs Posted', 'Applications'],
+            datasets: [{
+                label: 'Platform Activity',
+                data: [<?= $total_seekers ?>, <?= $total_employers ?>, <?= $total_jobs ?>, <?= $total_apps ?>],
+                backgroundColor: ['rgba(220,53,69,0.8)', 'rgba(255,193,7,0.8)', 'rgba(25,135,84,0.8)', 'rgba(13,202,240,0.8)'],
+                borderRadius: 8
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } } }
+        }
+    });
+</script>
 <?= $this->endSection() ?>

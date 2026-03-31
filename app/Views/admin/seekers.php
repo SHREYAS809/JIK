@@ -27,8 +27,17 @@
                                     <td class="small"><?= esc($s['email']) ?></td>
                                     <td class="small text-muted"><?= date('d M Y', strtotime($s['created_at'])) ?></td>
                                     <td class="text-end pe-4">
-                                        <button class="btn btn-sm btn-outline-primary fw-bold me-1">View Profile</button>
-                                        <button class="btn btn-sm btn-outline-danger fw-bold"><i class="bi bi-trash"></i></button>
+                                        <div class="btn-group">
+                                            <a href="<?= base_url('admin/seekers/edit/' . $s['id']) ?>"
+                                                class="btn btn-sm btn-outline-primary fw-bold" title="Edit Seeker"><i
+                                                    class="bi bi-pencil"></i></a>
+                                            <a href="<?= base_url('admin/seekers/profile/' . $s['id']) ?>"
+                                                class="btn btn-sm btn-outline-primary fw-bold" title="View Profile"><i
+                                                    class="bi bi-eye"></i></a>
+                                            <a href="<?= base_url('admin/seekers/delete/' . $s['id']) ?>"
+                                                class="btn btn-sm btn-outline-danger fw-bold" title="Delete User"
+                                                onclick="return confirm('Delete this seeker?')"><i class="bi bi-trash"></i></a>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>

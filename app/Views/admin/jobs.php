@@ -25,20 +25,30 @@
                                 <tr>
                                     <td class="ps-4">
                                         <div class="fw-bold small"><?= esc($job['title']) ?></div>
-                                        <div class="text-muted x-small"><?= esc($job['location']) ?> • <?= esc($job['type']) ?></div>
+                                        <div class="text-muted x-small"><?= esc($job['location']) ?> • <?= esc($job['type']) ?>
+                                        </div>
                                     </td>
                                     <td><span class="small fw-bold"><?= esc($job['company_name']) ?></span></td>
                                     <td>
-                                        <span class="badge <?= $job['status'] == 'active' ? 'bg-success' : 'bg-secondary' ?> bg-opacity-10 <?= $job['status'] == 'active' ? 'text-success' : 'text-secondary' ?> px-3">
+                                        <span
+                                            class="badge <?= $job['status'] == 'active' ? 'bg-success' : 'bg-secondary' ?> bg-opacity-10 <?= $job['status'] == 'active' ? 'text-success' : 'text-secondary' ?> px-3">
                                             <?= ucfirst(esc($job['status'])) ?>
                                         </span>
                                     </td>
                                     <td class="text-end pe-4">
                                         <div class="btn-group">
+                                            <a href="<?= base_url('admin/jobs/edit/' . $job['id']) ?>"
+                                                class="btn btn-sm btn-outline-primary fw-bold" title="Edit Listing"><i
+                                                    class="bi bi-pencil"></i></a>
                                             <?php if ($job['status'] != 'active'): ?>
-                                                <a href="<?= base_url('admin/jobs/status/'.$job['id'].'/active') ?>" class="btn btn-sm btn-outline-success fw-bold" title="Approve"><i class="bi bi-check-circle"></i></a>
+                                                <a href="<?= base_url('admin/jobs/status/' . $job['id'] . '/active') ?>"
+                                                    class="btn btn-sm btn-outline-success fw-bold" title="Approve"><i
+                                                        class="bi bi-check-circle"></i></a>
                                             <?php endif; ?>
-                                            <a href="<?= base_url('admin/jobs/status/'.$job['id'].'/deleted') ?>" class="btn btn-sm btn-outline-danger fw-bold" title="Delete" onclick="return confirm('Archive this listing?')"><i class="bi bi-trash"></i></a>
+                                            <a href="<?= base_url('admin/jobs/status/' . $job['id'] . '/deleted') ?>"
+                                                class="btn btn-sm btn-outline-danger fw-bold" title="Delete"
+                                                onclick="return confirm('Archive this listing?')"><i
+                                                    class="bi bi-trash"></i></a>
                                         </div>
                                     </td>
                                 </tr>
